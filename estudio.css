@@ -1,0 +1,205 @@
+/* ==========================================================================
+   ESTUDIO DE RADIO PROFESIONAL - ECOS DEL REINO
+   Código CSS3 de Alta Fidelidad para Cabina de Transmisión Digital
+   ========================================================================== */
+
+:root {
+    /* Paleta de Colores de Cabina */
+    --bg-principal: #121824;          /* Fondo oscuro del entorno */
+    --bg-estudio: #1a2333;             /* Fondo de la mesa de trabajo */
+    --bg-consola: #2d3748;             /* Color del chasis de la consola física */
+    --accent-on-air: #ff3b30;          /* Rojo de transmisión activa */
+    --accent-vumeter: #4cd964;         /* Verde señal limpia vúmetro */
+    --accent-vumeter-mid: #ffcc00;     /* Amarillo pico medio vúmetro */
+    --text-light: #f7fafc;             /* Texto principal legible */
+    --text-muted: #a0aec0;             /* Texto secundario/técnico */
+    --gold-reino: #d4af37;             /* Dorado institucional Ecos del Reino */
+}
+
+/* Configuraciones Globales y Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-principal);
+    color: var(--text-light);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Contenedor Principal del Estudio */
+.contenedor-estudio {
+    width: 100%;
+    max-width: 1200px;
+    background: var(--bg-estudio);
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Cabecera / Identificación Broadcast */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.info-estacion h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    color: var(--gold-reino);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.info-estacion p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* Letrero Luminoso ON AIR de Cabina */
+.letrero-onair {
+    background-color: #222;
+    padding: 10px 25px;
+    border-radius: 6px;
+    border: 2px solid #444;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.4s ease;
+}
+
+.letrero-onair.activo {
+    border-color: var(--accent-on-air);
+    box-shadow: 0 0 15px rgba(255, 59, 48, 0.4);
+}
+
+.letrero-onair .luz {
+    width: 12px;
+    height: 12px;
+    background-color: #555;
+    border-radius: 50%;
+}
+
+.letrero-onair.activo .luz {
+    background-color: var(--accent-on-air);
+    animation: parpadeo 1.5s infinite;
+}
+
+.letrero-onair span {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    color: #555;
+    letter-spacing: 2px;
+}
+
+.letrero-onair.activo span {
+    color: var(--accent-on-air);
+}
+
+/* Distribución del Estudio en Rejilla (Grid de Equipamiento) */
+.grid-estudio {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 25px;
+}
+
+@media (max-width: 992px) {
+    .grid-estudio {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Área de Equipos e Instrumentación */
+.area-equipos {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Estilo de Módulos (PC de Control y Racks) */
+.modulo-pc {
+    background: #1e293b;
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 4px solid #3b82f6;
+}
+
+.titulo-modulo {
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Reproductor Digital Personalizado */
+.reproductor-estudio {
+    background: #0f172a;
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.btn-play-stream {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background-color: var(--gold-reino);
+    border: none;
+    color: #000;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-play-stream:hover {
+    transform: scale(1.05);
+    background-color: #f1c40f;
+}
+
+.meta-actual {
+    flex-grow: 1;
+}
+
+.meta-actual .programa {
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--text-light);
+}
+
+.meta-actual .estado-conexion {
+    font-size: 12px;
+    color: #4cd964;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.control-volumen {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted

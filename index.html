@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="estudio.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio de Radio Profesional - Ecos del Reino</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-principal: #121824;
+            --bg-estudio: #1a2333;
+            --bg-consola: #2d3748;
+            --accent-on-air: #ff3b30;
+            --accent-vumeter: #4cd964;
+            --accent-vumeter-mid: #ffcc00;
+            --text-light: #f7fafc;
+            --text-muted: #a0aec0;
+            --gold-reino: #d4af37;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-principal);
+            color: var(--text-light);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .contenedor-estudio {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--bg-estudio);
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* CABECERA DEL ESTUDIO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .info-estacion h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: var(--gold-reino);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .info-estacion p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .letrero-onair {
+            background-color: #222;
+            padding: 10px 25px;
+            border-radius: 6px;
+            border: 2px solid #444;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.4s ease;
+        }
+
+        .letrero-onair.activo {
+            border-color: var(--accent-on-air);
+            box-shadow: 0 0 15px rgba(255, 59, 48, 0.4);
+        }
+
+        .letrero-onair .luz {
+            width: 12px;
+            height: 12px;
+            background-color: #555;
+            border-radius: 50%;
+        }
+
+        .letrero-onair.activo .luz {
+            background-color: var(--accent-on-air);
+            animation: parpadeo 1.5s infinite;
+        }
+
+        .letrero-onair span {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            color: #555;
+            letter-spacing: 2px;
+        }
+
+        .letrero-onair.activo span {
+            color: var(--accent-on-air);
+        }
+
+        /* DISTRIBUCIÓN DEL ESTUDIO (MESA PRINCIPAL) */
+        .grid-estudio {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 25px;
+        }
+
+        @media (max-width: 992px) {
+            .grid-estudio {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* SECCIÓN IZQUIERDA: EQUIPAMIENTO DE AUDIO */
+        .area-equipos {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Panel de Control de PC & Reproductor Integrado */
+        .modulo-pc {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .titulo-modulo {
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Reproductor HTML5 Customizado */
+        .reproductor-estudio {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .btn-play-stream {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: var(--gold-reino);
+            border: none;
+            color: #000;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-play-stream:hover {
+            transform: scale(1.05);
+            background-color: #f1c40f;
+        }
+
+        .meta-actual {
+            flex-grow: 1;
+        }
+
+        .meta-actual .programa {
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        .meta-actual .estado-conexion {
+            font-size: 12px;
+            color: #4cd964;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .control-volumen {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+        }
+
+        .control-volumen input[type="range"] {
+            width: 80px;
+            accent-color: var(--gold-reino);
+        }
+
+        /* SECCIÓN LA CONSOLA DE MEZCLA */
+        .consola-mezcla {
+            background: var(--bg-consola);
+            border-radius: 8px;
+            padding: 20px;
+            border: 2px solid #3e4c61;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* VU METERS DE LA CONSOLA */
+        .seccion-vumeters {
+            display: flex;
+            gap: 15px;
+            background: #111;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+        }
+
+        .vumeter-canal {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .vumeter-canal .label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .barra-vu {
+            height: 12px;
+            background: #222;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .segmentos {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, 
+                var(--accent-vumeter) 0%, 
+                var(--accent-vumeter) 70%, 
+                var(--accent-vumeter-mid) 70%, 
+                var(--accent-vumeter-mid) 90%, 
+                var(--accent-on-air) 90%, 
+                var(--accent-on-air) 100%
+            );
+            width: 0%; 
+            transition: width 0.1s ease;
+        }
+
+        /* CANALES DE LA CONSOLA (FADERS) */
+        .canales-faders {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            background: #232a36;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .fader-strip {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #1a222d;
+            padding: 15px 5px;
+            border-radius: 4px;
+            border: 1px solid #2d3748;
+        }
+
+        .fader-strip i {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .fader-camino {
+            height: 150px;
+            width: 6px;
+            background: #000;
+            border-radius: 3px;
+            position: relative;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Diseño de los Deslizadores nativos e interactivos */
+        .fader-deslizable {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 6px;
+            height: 150px;
+            background: #000;
+            border-radius: 3px;
+            outline: none;
+            position: absolute;
+            left: 0;
+            top: 0;
+            writing-mode: bt-lr; 
+            -webkit-appearance: slider-vertical; 
+        }
+
+        /* Control visual de perillas blancas en navegadores modernos */
+        .fader-deslizable::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 14px;
+            border-radius: 3px;
+            background: #e2e8f0;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+            border-top: 2px solid #fff;
+            border-bottom: 2px solid #94a3b8;
+        }
+
+        .fader-deslizable::-moz-range-thumb {
+            width: 24px;
+            height: 14px;
+            border-radius: 3px;
+            background: #e2e8f0;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+            border-top: 2px solid #fff;
+            border-bottom: 2px solid #94a3b8;
+            border-left: none;
+            border-right: none;
+        }
+
+        .btn-mute {
+            width: 45px;
+            height: 30px;
+            border-radius: 4px;
+            border: none;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-mute.on {
+            background-color: #e53e3e;
+            color: white;
+            box-shadow: 0 0 8px rgba(229, 62, 62, 0.5);
+        }
+
+        .btn-mute.off {
+            background-color: #4a5568;
+            color: #cbd5e1;
+        }
+
+        .canal-etiqueta {
+            font-size: 10px;
+            font-weight: bold;
+            color: var(--text-muted);
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        /* SECCIÓN DERECHA: MONITOREO DE SERVIDOR Y LOCUTORES */
+        .panel-lateral {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Estado del Servidor Shoutcast */
+        .modulo-servidor {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .info-servidor-item {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 6px;
+        }
+
+        .info-servidor-item span {
+            color: var(--text-light);
+            font-weight: 500;
+            font-family: monospace;
+        }
+
+        /* Monitoreo de Locutores Activos */
+        .modulo-locutores {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .locutor-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #151f32;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .avatar-locutor {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2d3748;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gold-reino);
+            color: var(--gold-reino);
+        }
+
+        .locutor-info .nombre {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .locutor-info .rol {
+            font-size: 11px;
+            color: var(--accent-on-air);
+            font-weight: 500;
+        }
+
+        .locutor-card.inactivo .avatar-locutor {
+            border-color: #4a5568;
+            color: #4a5568;
+        }
+        .locutor-card.inactivo .rol {
+            color: var(--text-muted);
+        }
+
+        /* Enlaces Oficiales de Escucha */
+        .modulo-enlaces {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .lista-enlaces-stream {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .url-stream {
+            background: #0f172a;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: monospace;
+            color: var(--gold-reino);
+            text-decoration: none;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.2s;
+        }
+
+        .url-stream:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        @keyframes parpadeo {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-estudio">
+        <header>
+            <div class="info-estacion">
+                <h1><i class="fa-solid fa-radio"></i> Ecos del Reino</h1>
+                <p>Estudio de Transmisión Digital En Vivo</p>
+            </div>
+            <div class="letrero-onair" id="letreroOnAir">
+                <div class="luz"></div>
+                <span>ON AIR</span>
+            </div>
+        </header>
+
+        <div class="grid-estudio">
+            
+            <div class="area-equipos">
+                
+                <div class="modulo-pc">
+                    <div class="titulo-modulo">
+                        <i class="fa-solid fa-desktop"></i> PC de Control & Monitoreo del Stream
+                    </div>
+                    
+                    <div class="reproductor-estudio">
+                        <button class="btn-play-stream" id="btnPlay" onclick="toggleStream()">
+                            <i class="fa-solid fa-play" id="iconoPlay"></i>
+                        </button>
+                        
+                        <div class="meta-actual">
+                            <div class="programa">Señal de Audio Integrada (Shoutcast)</div>
+                            <div class="estado-conexion">
+                                <i class="fa-solid fa-circle-check"></i> Conectado al Servidor 10081
+                            </div>
+                        </div>
+
+                        <div class="control-volumen">
+                            <i class="fa-solid fa-volume-low"></i>
+                            <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.8" oninput="cambiarVolumen(this.value)">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </div>
+                    </div>
+                    
+                    <audio id="streamAudio" src="http://uk3freenew.listen2myradio.com:10081/;stream"></audio>
+                </div>
+
+                <div class="consola-mezcla">
+                    <div class="titulo-modulo" style="color: #cbd5e1;">
+                        <i class="fa-solid fa-sliders"></i> Master Console & Faders de Entrada
+                    </div>
+
+                    <div class="seccion-vumeters">
+                        <div class="vumeter-canal">
+                            <div class="barra-vu"><div class="segmentos" id="vu-l"></div></div>
+                            <div class="label">MASTER CH L</div>
+                        </div>
+                        <div class="vumeter-canal">
+                            <div class="barra-vu"><div class="segmentos" id="vu-r"></div></div>
+                            <div class="label">MASTER CH R</div>
+                        </div>
+                    </div>
+
+                    <div class="canales-faders">
+                        
+                        <div class="fader-strip">
+                            <i class="fa-solid fa-microphone" id="icon-mic1" style="color: var(--accent-on-air);"></i>
+                            <div class="fader-camino">
+                                <input type="range" class="fader-deslizable" min="0" max="100" value="85" oninput="actualizarVolumenCanal(1, this.value)">
+                            </div>
+                            <button class="btn-mute on" id="btn-mute1" onclick="toggleMuteCanal(1)">ON</button>
+                            <div class="canal-etiqueta">MIC 01</div>
+                        </div>
+
+                        <div class="fader-strip">
+                            <i class="fa-solid fa-microphone" id="icon-mic2" style="color: var(--text-muted);"></i>
+                            <div class="fader-camino">
+                                <input type="range" class="fader-deslizable" min="0" max="100" value="0" oninput="actualizarVolumenCanal(2, this.value)">
+                            </div>
+                            <button class="btn-mute off" id="btn-mute2" onclick="toggleMuteCanal(2)">MUTE</button>
+                            <div class="canal-etiqueta">MIC 02</div>
+                        </div>
+
+                        <div class="fader-strip">
+                            <i class="fa-solid fa-computer" id="icon-pc" style="color: #3b82f6;"></i>
+                            <div class="fader-camino">
+                                <input type="range" class="fader-deslizable" min="0" max="100" value="75" oninput="actualizarVolumenCanal(3, this.value)">
+                            </div>
+                            <button class="btn-mute on" id="btn-mute3" onclick="toggleMuteCanal(3)">ON</button>
+                            <div class="canal-etiqueta">PC MIX</div>
+                        </div>
+
+                        <div class="fader-strip">
+                            <i class="fa-solid fa-compact-disc" id="icon-aux" style="color: var(--text-muted);"></i>
+                            <div class="fader-camino">
+                                <input type="range" class="fader-deslizable" min="0" max="100" value="70" oninput="actualizarVolumenCanal(4, this.value)">
+                            </div>
+                            <button class="btn-mute off" id="btn-mute4" onclick="toggleMuteCanal(4)">MUTE</button>
+                            <div class="canal-etiqueta">AUX / FX</div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel-lateral">
+                
+                <div class="modulo-servidor">
+                    <div class="titulo-modulo"><i class="fa-solid fa-server"></i> Datos de la Transmisión</div>
+                    
+                    <div class="info-servidor-item">Tipo: <span>Shoutcast</span></div>
+                    <div class="info-servidor-item">Host IP: <span>78.129.150.207</span></div>
+                    <div class="info-servidor-item">Puerto: <span>10081</span></div>
+                    <div class="info-servidor-item">Límite: <span>10,000 Oyentes</span></div>
+                    <div class="info-servidor-item">Calidad: <span>Ilimitada (Max)</span></div>
+                </div>
+
+                <div class="modulo-locutores">
+                    <div class="titulo-modulo"><i class="fa-solid fa-users"></i> Cabina de Locución</div>
+                    
+                    <div class="locutor-card">
+                        <div class="avatar-locutor"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="locutor-info">
+                            <div class="nombre">Director / Locutor Principal</div>
+                            <div class="rol"><i class="fa-solid fa-microphone-lines"></i> En el Aire</div>
+                        </div>
+                    </div>
+
+                    <div class="locutor-card inactivo">
+                        <div class="avatar-locutor"><i class="fa-solid fa-user"></i></div>
+                        <div class="locutor-info">
+                            <div class="nombre">Operador Técnico</div>
+                            <div class="rol">Standby</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modulo-enlaces">
+                    <div class="titulo-modulo"><i class="fa-solid fa-globe"></i> Enlaces Oficiales de Radio</div>
+                    <div class="lista-enlaces-stream">
+                        <a href="http://ecosdelreino1.radio12345.com" target="_blank" class="url-stream">ecosdelreino1.radio12345.com</a>
+                        <a href="http://ecosdelreino1.radiostream321.com" target="_blank" class="url-stream">ecosdelreino1.radiostream321.com</a>
+                        <a href="http://ecosdelreino1.radiostream123.com" target="_blank" class="url-stream">ecosdelreino1.radiostream123.com</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const streamAudio = document.getElementById('streamAudio');
+        const btnPlay = document.getElementById('btnPlay');
+        const iconoPlay = document.getElementById('iconoPlay');
+        const letreroOnAir = document.getElementById('letreroOnAir');
+        
+        let streaming = false;
+
+        function toggleStream() {
+            if (!streaming) {
+                streamAudio.play().then(() => {
+                    iconoPlay.className = "fa-solid fa-pause";
+                    letreroOnAir.classList.add('activo');
+                    streaming = true;
+                }).catch(err => {
+                    console.log("Aviso: Interacción requerida o Stream temporalmente desconectado.");
+                    iconoPlay.className = "fa-solid fa-pause";
+                    letreroOnAir.classList.add('activo');
+                    streaming = true;
+                });
+            } else {
+                streamAudio.pause();
+                iconoPlay.className = "fa-solid fa-play";
+                letreroOnAir.classList.remove('activo');
+                streaming = false;
+            }
+        }
+
+        function cambiarVolumen(valor) {
+            streamAudio.volume = valor;
+        }
+
+        // Simulación interactiva de VU-Meters analógicos de la Consola
+        const vuL = document.getElementById('vu-l');
+        const vuR = document.getElementById('vu-r');
+
+        setInterval(() => {
+            if (streaming) {
+                let numL = Math.floor(Math.random() * (96 - 65) + 65);
+                let numR = Math.floor(Math.random() * (93 - 60) + 60);
+                vuL.style.width = numL + '%';
+                vuR.style.width = numR + '%';
+            } else {
+                let numL = Math.floor(Math.random() * (12 - 4) + 4);
+                let numR = Math.floor(Math.random() * (10 - 3) + 3);
+                vuL.style.width = numL + '%';
+                vuR.style.width = numR + '%';
+            }
+        }, 130);
+
+        // FUNCIONES LÓGICAS INTERACTIVAS PARA LOS BOTONES MUTE Y CONVERSOR DE CANALES
+        window.toggleMuteCanal = function(numeroCanal) {
+            const boton = document.getElementById('btn-mute' + numeroCanal);
+            const icono = document.getElementById('icon-' + (numeroCanal === 1 ? 'mic1' : numeroCanal === 2 ? 'mic2' : numeroCanal === 3 ? 'pc' : 'aux'));
+            
+            if (boton.classList.contains('on')) {
+                boton.classList.remove('on');
+                boton.classList.add('off');
+                boton.innerText = "MUTE";
+                if(numeroCanal === 1 || numeroCanal === 2) icono.style.color = "var(--text-muted)";
+            } else {
+                boton.classList.remove('off');
+                boton.classList.add('on');
+                boton.innerText = "ON";
+                if(numeroCanal === 1) icono.style.color = "var(--accent-on-air)";
+                if(numeroCanal === 2) icono.style.color = "#cbd5e1"; 
+            }
+        };
+
+        window.actualizarVolumenCanal = function(numeroCanal, valor) {
+            console.log("Canal " + numeroCanal + " modificado en cabina a nivel: " + valor + "%");
+        };
+    </script>
+    <script src="controlador.js"></script>
+</body>
+</html>
